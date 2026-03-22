@@ -1,0 +1,515 @@
+@charset "UTF-8";
+
+/* ============================================
+   FRONT-PAGE / HERO SECTION
+   Animazioni e stili per la home page
+   ============================================ */
+
+
+/* ============================================
+   PROFILE (HERO)
+   Immagine profilo con glow Matrix
+   ============================================ */
+
+.profile {
+  position: relative;
+  margin-top: 5vw;
+  max-width: 100%;
+  overflow: visible !important;
+}
+
+/* Glow che segue la forma dell'immagine */
+.profile .profile-img {
+  width: 100%;
+  max-width: 35rem;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 15px rgba(0, 255, 0, 0.3));
+}
+
+/* Glitch effect per il profilo */
+.profile.glitch {
+  animation: glitchImage 0.4s ease-out;
+}
+
+
+/* ============================================
+   HERO SECTION
+   Sezione principale della home
+   ============================================ */
+
+/* Layout hero responsive - MOBILE FIRST */
+.homepage-hero {
+  padding: 1rem;
+}
+
+.homepage-hero .row {
+  flex-direction: column;
+  --bs-gutter-x: 1rem;
+}
+
+/* Desktop: titolo a sinistra, immagine a destra */
+@media (min-width: 576px) {
+  .homepage-hero {
+    padding: 2rem 3rem;
+  }
+
+  .homepage-hero .row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap; /* Forza layout a due colonne */
+  }
+
+  /* Override Bootstrap col-md per layout a due colonne */
+  .homepage-hero .col-md-5 {
+    flex: 0 0 auto;
+    width: 41.66666667%;
+  }
+
+  .homepage-hero .col-md-7 {
+    flex: 0 0 auto;
+    width: 58.33333333%;
+  }
+
+  /* Testi ottimizzati su desktop */
+  .homepage-hero .fs-3 {
+    font-size: 1.2rem !important;
+  }
+
+  .homepage-hero .display-3 {
+    font-size: 2.5rem !important;
+  }
+
+  .profile .profile-img {
+    max-width: 32rem; /* Aumentato da 28rem */
+    margin-left: auto; /* Spinge a destra */
+  }
+}
+
+/* Container bottoni - simmetria e layout */
+.hero-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .hero-buttons {
+    flex-direction: row;
+  }
+}
+
+/* Bottoni same-size - simmetria Matrix */
+.hero-buttons .btn {
+  min-width: 200px;
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+}
+
+@media (min-width: 576px) {
+  .hero-buttons .btn {
+    width: 240px !important;
+    min-width: 240px;
+    max-width: 240px;
+  }
+}
+
+/* Animazione apparizione bottoni - parte dopo i titoli */
+.hero-buttons {
+  opacity: 0;
+}
+
+.hero-buttons.visible {
+  opacity: 1;
+  animation: fadeInButtons 0.5s ease forwards;
+}
+
+.hero-buttons.visible .btn {
+  opacity: 1;
+}
+
+@keyframes fadeInButtons {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ============================================
+   TEXT SLIDE ANIMATIONS
+   Animazioni per i titoli della home page
+   ============================================ */
+
+/* "Lo sviluppatore web che stai cercando" - bianco */
+.text-slide-in-first {
+  color: #FFFFFF !important;
+}
+
+/* "Diamo forma al tuo progetto" - gradiente Matrix */
+.text-gradient {
+  background: linear-gradient(90deg, #000000 0%, #003300 25%, #00FF00 50%, #003300 75%, #000000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 5s ease infinite;
+  background-size: 200% 100%;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+/* ============================================
+   PROFILE GLITCH EFFECT
+   Effetto glitch sull'immagine profilo
+   ============================================ */
+
+.profile {
+  position: relative;
+}
+
+.profile.glitch {
+  animation: glitchImage 0.4s ease-out;
+}
+
+/* Glitch elegante solo spostamento */
+@keyframes glitchImage {
+  0% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(-5px, 3px);
+    opacity: 0.8;
+  }
+  40% {
+    transform: translate(5px, -3px);
+    opacity: 0.9;
+  }
+  60% {
+    transform: translate(-3px, 3px);
+    opacity: 0.7;
+  }
+  80% {
+    transform: translate(3px, -3px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+}
+
+/* Scanline overlay sull'immagine - rimosse per pulizia */
+.profile::after {
+  display: none;
+}
+
+
+/* ============================================
+   BADGE
+   Badge "Sviluppo Web..."
+   ============================================ */
+
+.badge-inline {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 0;
+  white-space: nowrap;
+  font-weight: 600;
+  background-color: transparent;
+  border: 1px solid var(--matrix-primary);
+  color: var(--matrix-primary);
+  font-family: var(--font-matrix);
+}
+
+.badge-inline:hover {
+  background-color: var(--matrix-primary);
+  color: var(--matrix-bg);
+  box-shadow: var(--matrix-glow);
+}
+
+
+/* ============================================
+   RESPONSIVE MOBILE
+   Fix per dispositivi < 576px
+   ============================================ */
+
+/* Mobile: titoli ridimensionati */
+@media (max-width: 575px) {
+  .homepage-hero .fs-3 {
+    font-size: 1.1rem !important;
+  }
+
+  .homepage-hero .display-3 {
+    font-size: 1.8rem !important;
+    line-height: 1.3;
+    margin-bottom: 1.5rem !important;
+  }
+
+  /* Badge più piccolo su mobile */
+  .badge-inline {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  /* Profile image più piccolo su mobile */
+  .profile .profile-img {
+    max-width: 18rem;
+    margin-top: 1rem;
+  }
+
+  /* Bottoni full width su mobile */
+  .hero-buttons .btn {
+    min-width: 100%;
+    max-width: 100%;
+    font-size: 1rem;
+    padding: 0.6rem 1rem;
+  }
+}
+
+/* Tablet: aggiustamenti */
+@media (min-width: 576px) and (max-width: 767px) {
+  .homepage-hero .display-3 {
+    font-size: 2.5rem !important;
+  }
+  
+  .profile .profile-img {
+    max-width: 25rem;
+  }
+}
+
+/* Aggiunta per display con risoluzione molto bassa (es. 800x600) */
+@media (min-width: 480px) and (max-width: 575px) {
+  .homepage-hero .row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .homepage-hero .fs-3 {
+    font-size: 1.1rem !important;
+  }
+
+  .homepage-hero .display-3 {
+    font-size: 2rem !important;
+  }
+
+  .profile .profile-img {
+    max-width: 20rem;
+    margin-left: auto;
+  }
+}
+
+/* Ulteriore abbassamento per display con risoluzione orizzontale < 480px */
+@media (min-width: 360px) and (max-width: 479px) {
+  .homepage-hero .row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .homepage-hero .fs-3 {
+    font-size: 1rem !important;
+  }
+
+  .homepage-hero .display-3 {
+    font-size: 1.8rem !important;
+  }
+
+  .profile .profile-img {
+    max-width: 16rem;
+    margin-left: auto;
+  }
+}
+
+
+/* ============================================
+   MATRIX TITLE ANIMATION
+   Typewriter + Spore + Interference + Scan Line
+   ============================================ */
+
+/* Subtitle - Typewriter effect */
+#heroSubtitle {
+  color: #FFFFFF !important;
+}
+
+#heroSubtitle .char {
+  opacity: 0;
+  display: inline-block;
+}
+
+#heroSubtitle .char.visible {
+  opacity: 1;
+  animation: typeChar 0.05s ease-out;
+}
+
+#heroSubtitle .char.space {
+  width: 0.6em;
+}
+
+@keyframes typeChar {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+#heroSubtitle.typing::after {
+  content: '_';
+  color: #00FF00;
+  animation: blink 0.5s infinite;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Title wrapper */
+#heroTitleWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+#heroTitle {
+  position: relative;
+  opacity: 0;
+  line-height: 1.2;
+}
+
+#heroTitle.active {
+  opacity: 1;
+}
+
+#heroTitle .text-gradient {
+  text-shadow: none;
+}
+
+/* Spore layer */
+.spore-layer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 200px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.spore {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #00FF00;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 4px #00FF00;
+}
+
+.spore.active {
+  animation: sporeMove 1.5s ease-out forwards;
+}
+
+@keyframes sporeMove {
+  0% {
+    opacity: 0;
+    transform: translate(var(--start-x), var(--start-y)) scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(var(--start-x) * 0.5), calc(var(--start-y) * 0.5)) scale(2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0);
+  }
+}
+
+/* Interference */
+.interference {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+}
+
+.interference.active {
+  opacity: 1;
+  animation: interfere 0.1s infinite;
+}
+
+@keyframes interfere {
+  0%, 100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+  20% {
+    clip-path: inset(10% 0 60% 0);
+    transform: translateX(-1px);
+  }
+  40% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translateX(1px);
+  }
+  60% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translateX(-1px);
+  }
+  80% {
+    clip-path: inset(30% 0 50% 0);
+    transform: translateX(1px);
+  }
+}
+
+/* Scan line */
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 255, 0, 0.4);
+  opacity: 0;
+  box-shadow: 0 0 8px #00FF00;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.scan-line.active {
+  animation: scanOccasional 4s ease-in-out infinite;
+}
+
+@keyframes scanOccasional {
+  0%, 100% {
+    top: 0;
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.6;
+  }
+  95% {
+    top: 100%;
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}

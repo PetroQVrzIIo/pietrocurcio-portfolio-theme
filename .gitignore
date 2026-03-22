@@ -1,0 +1,29 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-*
+
+# Backup files
+*.backup
+*.backup2
+*.bak
+
+# Sensitive files
+wp-config.php
+.htaccess
+
+# WordPress core
+/wp-admin/
+/wp-includes/
+/wp-content/uploads/
+/wp-content/plugins/
+/wp-content/themes/twenty*/
+
+# Node / Build
+node_modules/
+npm-debug.log
